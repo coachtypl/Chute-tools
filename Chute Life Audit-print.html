@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Life Audit (Print Workbook)" subtitle="Print-ready fill-by-hand version of the Life Audit & Player Assessment" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chute · Life Audit Workbook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/packet.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* ---- Life Audit print specifics ---- */
+  .rate-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px dashed var(--gray-200); }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-name { display: flex; align-items: center; gap: 10px; font: 700 13.5px/1.2 var(--font-body); color: var(--chute-char); }
+  .rate-name .ic { width: 17px; height: 17px; color: var(--chute-yellow-dim); stroke-width: 2; flex: none; }
+  .rate-name small { display: block; font: 400 11px/1.2 var(--font-body); color: var(--fg-3); margin-top: 2px; }
+  .rate-scale { display: flex; gap: 5px; }
+  .rate-scale .rs { width: 24px; height: 24px; border: 1.25px solid var(--chute-char); border-radius: 999px; display: grid; place-items: center; font: 700 11px/1 var(--font-body); color: var(--chute-char); }
+  .rate-scale .rs.poor { border-color: var(--gray-400); color: var(--gray-400); }
+  .rate-legend { display: flex; justify-content: space-between; font: var(--t-caption); color: var(--fg-3); letter-spacing: 0.1em; text-transform: uppercase; margin: 4px 2px 0; }
+
+  .arch-card { border: 1.5px solid var(--chute-char); padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; background: var(--bg-elev); }
+  .arch-card .abox { width: 18px; height: 18px; border: 1.5px solid var(--chute-char); border-radius: 3px; margin-top: 3px; }
+  .arch-card h4 { font: 800 12px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--chute-char); margin: 2px 0 5px; }
+  .arch-card .drv { font: 700 11.5px/1.3 var(--font-body); color: var(--chute-yellow-dim); margin-bottom: 5px; }
+  .arch-card p { font: 400 12px/1.5 var(--font-body); color: var(--fg-2); margin: 0; }
+
+  .vit-box { border: 1.5px solid var(--chute-char); box-shadow: 3px 3px 0 var(--chute-char); padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin: 6px 0 4px; background: var(--bg-elev); }
+  .vit-box .vl { font: 800 11px/1.3 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--chute-char); }
+  .vit-box .vl small { display: block; font: 400 11px/1.3 var(--font-body); letter-spacing: 0.02em; text-transform: none; color: var(--fg-3); margin-top: 4px; }
+  .vit-box .vscore { font: 900 30px/1 var(--font-display); color: var(--chute-char); white-space: nowrap; }
+  .vit-box .vscore .vd { color: var(--gray-400); }
+</style>
+</head>
+<body>
+
+<div class="workbook">
+
+  <div class="toolbar screen-only">
+    <img src="assets/mark-yellow.png" alt="" class="tb-mark">
+    <span>CHUTE LIFE AUDIT · PRINT WORKBOOK</span>
+    <button onclick="window.print()">PRINT / SAVE PDF</button>
+  </div>
+
+  <!-- 01 — COVER -->
+  <section class="page cover" data-screen-label="01 Cover">
+    <div class="doc-meta">CHUTE · LIFE AUDIT</div>
+    <div class="corner-mark">
+      <img src="assets/mark-yellow.png" alt="">
+      <span>YOUR COPY</span>
+    </div>
+
+    <svg class="cover-arc" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#FFC800" stroke-width="2.5" stroke-linecap="round">
+        <path d="M 120 220 Q 300 60 480 220" />
+        <path d="M 120 220 L 300 360 L 480 220" />
+        <line x1="160" y1="240" x2="300" y2="360"/>
+        <line x1="230" y1="180" x2="300" y2="360"/>
+        <line x1="370" y1="180" x2="300" y2="360"/>
+        <line x1="440" y1="240" x2="300" y2="360"/>
+      </g>
+      <g fill="#FFC800">
+        <ellipse cx="300" cy="400" rx="32" ry="8"/>
+        <circle cx="300" cy="384" r="9"/>
+        <rect x="295" y="408" width="10" height="24" rx="3"/>
+      </g>
+    </svg>
+
+    <div style="margin-top:1.3in; position:relative; z-index:1;">
+      <div style="font:var(--t-overline); letter-spacing:0.28em; color:var(--chute-yellow); margin-bottom:14px;">FOUNDATION FOR YOUR 90-DAY SPRINT</div>
+      <h1>LIFE<br>AUDIT.</h1>
+      <span class="yellow-stripe">8 DOMAINS · 1 ARCHETYPE · 90 DAYS</span>
+      <p class="lede">"You can't change<br>what you won't measure."</p>
+      <p class="sub">A 20-minute honest look at where you stand today — across the eight domains of a full life — so you and your coach can build a 90-day sprint that actually moves the needle. Answer in pen. Be honest. This is for you.</p>
+    </div>
+
+    <div class="cover-fields">
+      <div class="cf"><span class="cf-label">Your Name</span><div class="cf-value"></div></div>
+      <div class="cf"><span class="cf-label">Your Coach</span><div class="cf-value"></div></div>
+      <div class="cf"><span class="cf-label">Date</span><div class="cf-value"></div></div>
+      <div class="cf"><span class="cf-label">90-Day Target Date</span><div class="cf-value"></div></div>
+    </div>
+  </section>
+
+  <!-- 02 — WELCOME / PERSONAL -->
+  <section class="page" data-screen-label="02 Welcome">
+    <header class="page-head">
+      <div class="ph-left"><img src="assets/mark-black.png" alt="" class="ph-mark"><span>LIFE AUDIT</span></div>
+      <div class="ph-right"><span class="ph-doc">STEP 01 · WELCOME</span><span class="ph-page">02</span></div>
+    </header>
+
+    <div class="part-tab"><span class="pt-num">01</span> WELCOME</div>
+    <h2 class="page-title">Let's build your foundation.</h2>
+    <p class="page-subtitle">This assessment is the groundwork for your 90-day sprint. Be honest — this is for you and your coach. Work through it in one sitting if you can; it takes about <em>20 minutes</em>.</p>
+
+    <div class="sec-h">Your details <span class="sec-h-meta">PRINT CLEARLY</span></div>
+    <div class="grid-2">
+      <div class="field"><div class="field-label">Full name</div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Email</div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Phone <span class="helper">optional</span></div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Today's date</div><div class="field-line"></div></div>
+    </div>
+
+    <div class="sec-h">What brings you here?</div>
+    <p class="sec-intro">What's the catalyst — the reason you're doing this right now? Name the thing that made today the day.</p>
+    <div class="writespace tall"></div>
+
+    <div class="callout callout-yellow">
+      <span class="callout-label">How to score</span>
+      <p>On the next page you'll rate eight life domains from <strong>1 to 10</strong>. 1 means critical — this area is in crisis. 10 means thriving — this area is a genuine strength. Circle the number that's true today, not the one you wish were true.</p>
+    </div>
+
+    <div class="page-foot"><span>Chute Life Coaching</span><span>Life Audit &amp; Player Assessment</span></div>
+  </section>
+
+  <!-- 03 — LIFE DOMAINS -->
+  <section class="page" data-screen-label="03 Life Domains">
+    <header class="page-head">
+      <div class="ph-left"><img src="assets/mark-black.png" alt="" class="ph-mark"><span>LIFE AUDIT</span></div>
+      <div class="ph-right"><span class="ph-doc">STEP 02 · CURRENT STATE</span><span class="ph-page">03</span></div>
+    </header>
+
+    <div class="part-tab"><span class="pt-num">02</span> WHERE ARE YOU NOW?</div>
+    <h2 class="page-title">The eight domains.</h2>
+    <p class="page-subtitle">Circle your honest satisfaction in each area today. This snapshot determines where your sprint should focus.</p>
+
+    <div class="rate-legend"><span>1 · Critical</span><span>5 · Stable</span><span>10 · Thriving</span></div>
+    <div style="border:1.5px solid var(--chute-char); padding: 4px 16px;">
+      <div class="rate-row"><span class="rate-name"><i data-lucide="dumbbell" class="ic"></i> Physical Health &amp; Fitness</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="wallet" class="ic"></i> Financial Health &amp; Security</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="target" class="ic"></i> Career &amp; Professional Growth</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="heart" class="ic"></i> Relationships &amp; Connection</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="brain" class="ic"></i> Mental &amp; Emotional Health</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="sprout" class="ic"></i> Personal Growth &amp; Learning</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="house" class="ic"></i> Home &amp; Environment</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+      <div class="rate-row"><span class="rate-name"><i data-lucide="palette" class="ic"></i> Creative Expression &amp; Fun</span><span class="rate-scale"><span class="rs poor">1</span><span class="rs poor">2</span><span class="rs poor">3</span><span class="rs">4</span><span class="rs">5</span><span class="rs">6</span><span class="rs">7</span><span class="rs">8</span><span class="rs">9</span><span class="rs">10</span></span></div>
+    </div>
+
+    <div class="vit-box">
+      <div class="vl">Life vitality score<small>Add all eight numbers, then divide by 8.</small></div>
+      <div class="vscore">______ <span class="vd">/ 10</span></div>
+    </div>
+
+    <div class="page-foot"><span>Chute Life Coaching</span><span>Life Audit &amp; Player Assessment</span></div>
+  </section>
+
+  <!-- 04 — CRITICAL REFLECTIONS -->
+  <section class="page" data-screen-label="04 Reflections">
+    <header class="page-head">
+      <div class="ph-left"><img src="assets/mark-black.png" alt="" class="ph-mark"><span>LIFE AUDIT</span></div>
+      <div class="ph-right"><span class="ph-doc">STEP 02 · REFLECTIONS</span><span class="ph-page">04</span></div>
+    </header>
+
+    <div class="sec-h">Critical reflections <span class="sec-h-meta">BE SPECIFIC</span></div>
+    <div class="field"><div class="field-label">Your biggest sabotage pattern right now <span class="helper">the thing that keeps undoing your progress</span></div></div>
+    <div class="writespace short"></div>
+
+    <div class="field" style="margin-top:14px;"><div class="field-label">Your leverage point <span class="helper">the one area that, improved 10%, creates the most momentum</span></div></div>
+    <div class="writespace short"></div>
+
+    <div class="field" style="margin-top:14px;"><div class="field-label">The recovery system you need to embed <span class="helper">non-negotiable rest / reset</span></div></div>
+    <div class="writespace short"></div>
+
+    <div class="sec-h" style="margin-top:26px;">90-day sprint intention</div>
+    <div class="field"><div class="field-label">In 90 days, what does "winning" look like?</div></div>
+    <div class="writespace tall"></div>
+
+    <div class="field" style="margin-top:8px;"><div class="field-label">Your top 3 focus areas for this sprint</div></div>
+    <div class="grid-1-2" style="grid-template-columns: 32px 1fr; gap: 8px 14px;">
+      <div class="numcard" style="grid-column:1/3; padding:10px 14px;"><div style="display:flex; gap:14px; align-items:center;"><span style="font:900 18px/1 var(--font-display); color:var(--chute-yellow-dim);">1</span><div class="field-line" style="flex:1;"></div></div></div>
+      <div class="numcard" style="grid-column:1/3; padding:10px 14px;"><div style="display:flex; gap:14px; align-items:center;"><span style="font:900 18px/1 var(--font-display); color:var(--chute-yellow-dim);">2</span><div class="field-line" style="flex:1;"></div></div></div>
+      <div class="numcard" style="grid-column:1/3; padding:10px 14px;"><div style="display:flex; gap:14px; align-items:center;"><span style="font:900 18px/1 var(--font-display); color:var(--chute-yellow-dim);">3</span><div class="field-line" style="flex:1;"></div></div></div>
+    </div>
+
+    <div class="page-foot"><span>Chute Life Coaching</span><span>Life Audit &amp; Player Assessment</span></div>
+  </section>
+
+  <!-- 05 — ARCHETYPE -->
+  <section class="page" data-screen-label="05 Archetype">
+    <header class="page-head">
+      <div class="ph-left"><img src="assets/mark-black.png" alt="" class="ph-mark"><span>LIFE AUDIT</span></div>
+      <div class="ph-right"><span class="ph-doc">STEP 03 · PLAYER ARCHETYPE</span><span class="ph-page">05</span></div>
+    </header>
+
+    <div class="part-tab"><span class="pt-num">03</span> WHAT DRIVES YOU?</div>
+    <h2 class="page-title">Your player archetype.</h2>
+    <p class="page-subtitle">Every player is motivated differently. Check the archetype that resonates most — then note your secondary, since most people are a blend.</p>
+
+    <div class="arch-card"><div class="abox"></div><div><h4>The Achiever</h4><div class="drv">Drive — mission, mastery, measurable progress</div><p>Motivated by clear goals, metrics, and tangible wins. Pressure energizes you. You perform best with ambitious targets and accountability.</p></div></div>
+    <div class="arch-card"><div class="abox"></div><div><h4>The Socializer</h4><div class="drv">Drive — connection, community, belonging</div><p>Fueled by relationships and shared experience. You thrive in pods and groups; your wins feel bigger when celebrated together.</p></div></div>
+    <div class="arch-card"><div class="abox"></div><div><h4>The Explorer</h4><div class="drv">Drive — discovery, variety, novelty</div><p>Energized by new experiences and uncharted territory. Routine bores you; growth comes through experimentation and freedom.</p></div></div>
+    <div class="arch-card"><div class="abox"></div><div><h4>The Challenger</h4><div class="drv">Drive — competition, defiance, disruption</div><p>Fueled by competition and proving doubters wrong. You're at your best with friction or a worthy opponent. Bold moves energize you.</p></div></div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="field"><div class="field-label">Primary archetype</div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Secondary archetype <span class="helper">optional</span></div><div class="field-line"></div></div>
+    </div>
+
+    <div class="page-foot"><span>Chute Life Coaching</span><span>Life Audit &amp; Player Assessment</span></div>
+  </section>
+
+  <!-- 06 — COACH & POD -->
+  <section class="page" data-screen-label="06 Your People">
+    <header class="page-head">
+      <div class="ph-left"><img src="assets/mark-black.png" alt="" class="ph-mark"><span>LIFE AUDIT</span></div>
+      <div class="ph-right"><span class="ph-doc">STEP 04 · YOUR PEOPLE</span><span class="ph-page">06</span></div>
+    </header>
+
+    <div class="part-tab"><span class="pt-num">04</span> WHO'S IN YOUR CORNER?</div>
+    <h2 class="page-title">Your accountability circle.</h2>
+    <p class="page-subtitle">Who will you share this audit with, and who holds you to your word over the next 90 days?</p>
+
+    <div class="sec-h">Coach or accountability partner</div>
+    <div class="grid-2">
+      <div class="field"><div class="field-label">Name</div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Email</div><div class="field-line"></div></div>
+    </div>
+
+    <div class="sec-h" style="margin-top:22px;">Accountability pod <span class="sec-h-meta">OPTIONAL · UP TO 2</span></div>
+    <div class="grid-2">
+      <div class="field"><div class="field-label">Pod member 1</div><div class="field-line"></div></div>
+      <div class="field"><div class="field-label">Pod member 2</div><div class="field-line"></div></div>
+    </div>
+
+    <div class="callout callout-dark" style="margin-top:28px;">
+      <span class="callout-label">Next step</span>
+      <p>Bring this completed workbook to your first coaching session. Your coach will turn it into a <strong>90-day sprint blueprint</strong> — domain priorities, archetype-aligned strategy, and your week-one actions.</p>
+    </div>
+
+    <div class="sec-h" style="margin-top:24px;">Sign &amp; commit</div>
+    <div class="sigblock">
+      <div><div class="sigline"></div><div style="height:18px;"></div><span style="font:var(--t-overline); color:var(--fg-2); letter-spacing:0.18em;">SIGNATURE</span></div>
+      <div><div class="sigline"></div><div style="height:18px;"></div><span style="font:var(--t-overline); color:var(--fg-2); letter-spacing:0.18em;">DATE</span></div>
+    </div>
+
+    <div class="page-foot"><span>Chute Life Coaching</span><span>Life Audit &amp; Player Assessment</span></div>
+  </section>
+
+</div>
+
+<script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>

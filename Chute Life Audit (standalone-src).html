@@ -1,0 +1,793 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="Life Audit & Player Assessment" subtitle="Interactive self-audit tool for prospects — on-brand, print-ready, autosaving" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chute Life Audit &amp; Player Assessment</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--chute-char);
+    color: var(--fg-1);
+    font: var(--t-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .bgtex { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: url('assets/mark-white.png'); background-size: 150px; background-repeat: space; opacity: 0.035; }
+
+  .ic { width: 18px; height: 18px; stroke-width: 2; flex: none; vertical-align: middle; }
+  .ic-lg { width: 24px; height: 24px; stroke-width: 2; flex: none; }
+  .ic-xl { width: 34px; height: 34px; stroke-width: 1.9; flex: none; }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 48px 24px 80px; position: relative; z-index: 1; }
+
+  /* ---------- HEADER ---------- */
+  header { text-align: center; margin-bottom: 36px; }
+  header .mark { height: 52px; width: auto; margin-bottom: 20px; }
+  header h1 { font: 900 44px/1 var(--font-display); letter-spacing: -0.03em; color: var(--gray-0); text-transform: uppercase; }
+  header h1 .y { color: var(--chute-yellow); }
+  header .tagline { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font: var(--t-overline); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  header .tagline .dash { width: 22px; height: 2px; background: var(--chute-yellow); }
+
+  /* ---------- PROGRESS ---------- */
+  .progress-wrap { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+  .progress-bar { flex: 1; height: 10px; background: var(--chute-char-deep); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--r-pill); overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--chute-yellow); width: 20%; border-radius: var(--r-pill); transition: width var(--dur-slow) var(--ease-pop); }
+  .progress-pct { font: 800 14px/1 var(--font-body); color: var(--chute-yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---------- TABS ---------- */
+  .tabs { display: flex; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
+  .tab-button {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 20px; background: var(--chute-char-deep); color: rgba(255,255,255,0.66);
+    border: 1.5px solid rgba(255,255,255,0.12); cursor: pointer;
+    font: 700 13.5px/1 var(--font-body); border-radius: var(--r-sm);
+    transition: all var(--dur-fast) var(--ease-pop);
+  }
+  .tab-button .tnum { display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-pill); background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); font: 800 12px/1 var(--font-body); }
+  .tab-button:hover { color: var(--gray-0); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .tab-button.active { background: var(--chute-yellow); color: var(--chute-char); border-color: var(--chute-yellow); box-shadow: var(--shadow-hard); }
+  .tab-button.active .tnum { background: var(--chute-char); color: var(--chute-yellow); }
+  .tab-button.done .tnum { background: var(--chute-yellow); color: var(--chute-char); }
+
+  /* ---------- CARD ---------- */
+  .tab-content { display: none; background: var(--bg-elev); padding: 44px; border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
+  .tab-content.active { display: block; animation: fadeIn 0.3s var(--ease-out); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .section { margin-bottom: 8px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font: var(--t-overline); letter-spacing: 0.16em; text-transform: uppercase; color: var(--chute-yellow-dim); margin-bottom: 12px; }
+  .eyebrow .sq { width: 9px; height: 9px; border-radius: 2px; background: var(--chute-yellow); }
+  .section h2 { font: 800 30px/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--chute-char); margin-bottom: 12px; }
+  .section > p.lead { color: var(--fg-2); font: var(--t-body); margin-bottom: 28px; max-width: 62ch; text-wrap: pretty; }
+  .section h3 { font: 700 17px/1.2 var(--font-body); color: var(--chute-char); margin: 30px 0 16px; display: flex; align-items: center; gap: 10px; }
+  .section h3 .bar { width: 4px; height: 18px; background: var(--chute-yellow); border-radius: 2px; }
+
+  /* ---------- FORM ---------- */
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; margin-bottom: 8px; font: var(--t-label); color: var(--chute-char); }
+  .req { color: var(--chute-yellow-dim); }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; padding: 13px 15px; border: 1.5px solid var(--border-strong);
+    border-radius: var(--r-md); font: var(--t-body); font-family: var(--font-body); color: var(--chute-char);
+    background: var(--bg-elev); transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+  input::placeholder, textarea::placeholder { color: var(--fg-3); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--chute-yellow); box-shadow: 0 0 0 3px var(--chute-yellow-wash); }
+  textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+  .field-stack > input { margin-bottom: 10px; }
+  .field-stack > input:last-child { margin-bottom: 0; }
+
+  /* ---------- RATINGS ---------- */
+  .rating-group { margin-bottom: 22px; }
+  .rating-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rating-label .rl-name { display: inline-flex; align-items: center; gap: 11px; font: 600 15px/1.2 var(--font-body); color: var(--chute-char); }
+  .rating-label .rl-name .ic { color: var(--chute-yellow-dim); }
+  .rating-label .rl-val { font: 800 18px/1 var(--font-display); color: var(--chute-yellow-dim); font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; }
+  .rating-scale { display: flex; gap: 6px; }
+  .rating-option {
+    flex: 1; aspect-ratio: 1; max-height: 48px; border: 1.5px solid var(--border-strong); background: var(--bg-elev);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font: 700 14px/1 var(--font-body); color: var(--fg-2); border-radius: var(--r-sm);
+    transition: all var(--dur-fast) var(--ease-pop); font-variant-numeric: tabular-nums;
+  }
+  .rating-option:hover { border-color: var(--chute-yellow); background: var(--chute-yellow-wash); color: var(--chute-char); transform: translateY(-2px); }
+  .rating-option.selected { background: var(--chute-yellow); border-color: var(--chute-yellow); color: var(--chute-char); box-shadow: var(--shadow-hard); }
+
+  /* ---------- ARCHETYPES ---------- */
+  .archetype-card {
+    display: flex; gap: 18px; align-items: flex-start;
+    background: var(--bg-sunken); border: 1.5px solid var(--border); border-left: 4px solid var(--border-strong);
+    padding: 20px 22px; margin-bottom: 14px; border-radius: var(--r-md); cursor: pointer;
+    transition: all var(--dur-fast) var(--ease-pop);
+  }
+  .archetype-card:hover { background: var(--chute-yellow-wash); border-left-color: var(--chute-yellow); transform: translateX(4px); }
+  .archetype-card.selected { background: var(--chute-yellow-wash); border-color: var(--chute-yellow); border-left: 4px solid var(--chute-yellow); box-shadow: var(--shadow-hard); }
+  .archetype-card .a-ic { flex: none; width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; background: var(--chute-char); color: var(--chute-yellow); }
+  .archetype-card.selected .a-ic { background: var(--chute-yellow); color: var(--chute-char); }
+  .archetype-card .a-ic .ic { width: 26px; height: 26px; }
+  .archetype-card h4 { font: 800 18px/1.1 var(--font-display); color: var(--chute-char); margin-bottom: 7px; }
+  .archetype-card .drive { font: 600 13px/1.4 var(--font-body); color: var(--chute-yellow-dim); margin-bottom: 9px; }
+  .archetype-card .drive b { color: var(--chute-char); }
+  .archetype-card .archetype-traits { font: 400 13.5px/1.55 var(--font-body); color: var(--fg-2); }
+
+  .blend-box { margin-top: 26px; padding: 22px; background: var(--bg-sunken); border: 1.5px solid var(--border); border-radius: var(--r-md); }
+  .blend-box h3 { margin-top: 0; }
+  .blend-box p { color: var(--fg-2); font: var(--t-body-sm); margin-bottom: 14px; }
+
+  /* ---------- COACH ---------- */
+  .coach-section { background: var(--chute-yellow-wash); padding: 22px 24px; border-radius: var(--r-md); border: 1.5px solid var(--chute-yellow); margin-bottom: 22px; }
+  .coach-section h3 { margin-top: 0; }
+  .check-label { display: flex !important; align-items: center; gap: 10px; cursor: pointer; font: 600 14px/1.3 var(--font-body) !important; color: var(--chute-char) !important; }
+  .check-label input { width: auto !important; accent-color: var(--chute-yellow-dim); width: 18px !important; height: 18px; }
+
+  /* ---------- BUTTONS ---------- */
+  .submit-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--chute-yellow); color: var(--chute-char); padding: 16px 34px; border: none;
+    border-radius: var(--r-md); font: 700 16px/1 var(--font-body); cursor: pointer;
+    box-shadow: var(--shadow-hard); transition: transform var(--dur-fast) var(--ease-pop), box-shadow var(--dur-fast) var(--ease-pop);
+    width: 100%; margin-top: 26px;
+  }
+  .submit-btn:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-hard-lg); }
+  .submit-btn:active { transform: translate(2px,2px); box-shadow: 0 0 0 var(--chute-char); }
+  .submit-btn .ic { color: var(--chute-char); }
+
+  /* ---------- RESULTS ---------- */
+  .results-container { display: none; }
+  .results-container.active { display: block; }
+
+  .success-message { display: none; align-items: center; gap: 10px; background: var(--success-wash); color: var(--success); border: 1.5px solid var(--success); padding: 14px 18px; border-radius: var(--r-md); margin-bottom: 22px; font: 600 14px/1.3 var(--font-body); }
+  .success-message.show { display: flex; }
+
+  .summary-box { background: var(--chute-char); padding: 30px; border-radius: var(--r-lg); margin-bottom: 28px; position: relative; overflow: hidden; }
+  .summary-box::before { content: ''; position: absolute; inset: 0; background-image: url('assets/mark-white.png'); background-size: 120px; background-repeat: space; opacity: 0.05; }
+  .summary-box h3 { color: var(--gray-0); margin: 0 0 18px; position: relative; }
+  .summary-box h3 .bar { background: var(--chute-yellow); }
+  .summary-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 11px; }
+  .summary-grid .srow { display: flex; gap: 12px; font: 400 14.5px/1.5 var(--font-body); color: rgba(255,255,255,0.82); }
+  .summary-grid .srow .sk { font-weight: 700; color: var(--chute-yellow); min-width: 150px; flex: none; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; padding-top: 4px; }
+  .summary-grid .srow .sv b { color: var(--gray-0); }
+  .vitality { display: flex; align-items: baseline; gap: 10px; }
+  .vitality .vnum { font: 900 40px/1 var(--font-display); color: var(--chute-yellow); letter-spacing: -0.02em; }
+  .vitality .vmax { font: 700 18px/1 var(--font-body); color: rgba(255,255,255,0.4); }
+
+  .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .domain-card { background: var(--bg-sunken); padding: 18px; border-radius: var(--r-md); border: 1.5px solid var(--border); }
+  .domain-card .dc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .domain-card .dc-ic { width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--bg-elev); border: 1px solid var(--border); display: grid; place-items: center; color: var(--chute-yellow-dim); flex: none; }
+  .domain-card .dc-ic .ic { width: 18px; height: 18px; }
+  .domain-card h4 { font: 700 14px/1.2 var(--font-body); color: var(--chute-char); }
+  .domain-card .dc-bar { height: 12px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--r-pill); overflow: hidden; margin-bottom: 11px; }
+  .domain-card .dc-fill { height: 100%; background: var(--chute-yellow); border-radius: var(--r-pill); transition: width var(--dur-slow) var(--ease-pop); }
+  .domain-card .dc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .domain-card .dc-status { display: inline-flex; align-items: center; gap: 7px; font: 700 12px/1 var(--font-body); }
+  .domain-card .dc-status .dot { width: 8px; height: 8px; border-radius: 999px; }
+  .domain-card .dc-num { font: 900 20px/1 var(--font-display); color: var(--chute-char); font-variant-numeric: tabular-nums; }
+  .domain-card .dc-num small { font: 600 12px/1 var(--font-body); color: var(--fg-3); }
+
+  .insight { background: var(--bg-elev); padding: 22px; margin-bottom: 16px; border-radius: var(--r-md); border: 1.5px solid var(--border); border-left: 4px solid var(--chute-yellow); }
+  .insight h4 { display: flex; align-items: center; gap: 11px; font: 800 17px/1.1 var(--font-display); color: var(--chute-char); margin-bottom: 12px; }
+  .insight h4 .ic { color: var(--chute-yellow-dim); }
+  .insight p { font: 400 14px/1.6 var(--font-body); color: var(--fg-2); margin-bottom: 9px; }
+  .insight p:last-child { margin-bottom: 0; }
+  .insight p strong { color: var(--chute-char); }
+
+  .action-item { background: var(--bg-sunken); padding: 16px 18px; margin-bottom: 12px; border-radius: var(--r-md); border: 1.5px solid var(--border); border-left: 4px solid var(--chute-yellow); }
+  .action-item .ai-head { display: flex; align-items: center; gap: 10px; font: 700 14.5px/1.3 var(--font-body); color: var(--chute-char); }
+  .action-item .ai-head .ck { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--border-strong); border-radius: var(--r-xs); background: var(--bg-elev); }
+  .action-item .ai-head .ic { color: var(--chute-yellow-dim); }
+  .action-item p { font: 400 13.5px/1.55 var(--font-body); color: var(--fg-2); margin-top: 8px; padding-left: 0; }
+  .action-item.danger { border-left-color: var(--danger); }
+  .action-item.danger .ic { color: var(--danger); }
+  .action-item.success { border-left-color: var(--success); }
+  .action-item.success .ic { color: var(--success); }
+
+  .button-group { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+  .button-group button { flex: 1; min-width: 190px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border: none; border-radius: var(--r-md); font: 700 14.5px/1 var(--font-body); cursor: pointer; transition: all var(--dur-fast) var(--ease-pop); }
+  .btn-email { background: var(--chute-yellow); color: var(--chute-char); box-shadow: var(--shadow-hard); }
+  .btn-email:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-hard-lg); }
+  .btn-print { background: var(--chute-char); color: var(--gray-0); }
+  .btn-print:hover { background: var(--chute-char-soft); }
+  .btn-reset { background: transparent; color: var(--fg-2); border: 1.5px solid var(--border-strong) !important; }
+  .btn-reset:hover { border-color: var(--danger) !important; color: var(--danger); }
+
+  .email-summary { background: var(--chute-char-deep); color: var(--gray-100); padding: 22px; border-radius: var(--r-md); font: var(--t-code); white-space: pre-wrap; max-height: 420px; overflow-y: auto; margin-bottom: 18px; }
+  .copy-section { display: flex; gap: 12px; flex-wrap: wrap; }
+  .copy-section .submit-btn { width: auto; flex: 1; min-width: 200px; margin: 0; }
+  .copy-section .submit-btn.alt { background: var(--chute-char); color: var(--gray-0); box-shadow: none; }
+  .copy-section .submit-btn.alt .ic { color: var(--chute-yellow); }
+
+  .hidden { display: none; }
+
+  /* print-only header */
+  .print-head { display: none; }
+
+  @media (max-width: 760px) {
+    .container { padding: 28px 16px 60px; }
+    header h1 { font-size: 32px; }
+    .tab-content { padding: 26px; }
+    .tabs { gap: 6px; }
+    .tab-button { padding: 10px 14px; font-size: 12px; }
+    .domain-grid { grid-template-columns: 1fr 1fr; }
+    .button-group button { min-width: 100%; }
+  }
+
+  /* ================= PRINT ================= */
+  @media print {
+    @page { margin: 0.5in; }
+    body { background: #fff; color: #000; }
+    .bgtex, .tabs, .progress-wrap, .submit-btn, .button-group, #email-section, .tab-button, header .tagline { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    .print-head { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--chute-char); padding-bottom: 14px; margin-bottom: 22px; }
+    .print-head img { height: 34px; }
+    .print-head .ph-t b { font: 900 18px/1 var(--font-display); color: var(--chute-char); text-transform: uppercase; display: block; }
+    .print-head .ph-t span { font: var(--t-overline); letter-spacing: 0.16em; color: var(--chute-yellow-dim); text-transform: uppercase; }
+    header { display: none; }
+    .tab-content { display: none !important; box-shadow: none; padding: 0; border-radius: 0; }
+    .tab-content.active { display: block !important; }
+    .summary-box { background: #fff !important; border: 2px solid var(--chute-char); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-box::before { display: none; }
+    .summary-box h3, .vitality .vnum, .summary-grid .srow .sk { color: var(--chute-char) !important; }
+    .summary-grid .srow, .summary-grid .srow .sv b { color: #000 !important; }
+    .insight, .action-item, .domain-card { break-inside: avoid; }
+    .dc-fill, .domain-card .dc-ic, .rating-option.selected { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section h2 { color: var(--chute-char) !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bgtex"></div>
+<div class="container">
+
+  <!-- print-only branded header -->
+  <div class="print-head">
+    <img src="assets/mark-black.png" alt="Chute">
+    <div class="ph-t"><b>Chute Life Audit</b><span>90-Day Sprint Blueprint</span></div>
+  </div>
+
+  <header>
+    <img class="mark" src="assets/mark-yellow.png" alt="Chute Life Coaching">
+    <h1>Life <span class="y">Audit.</span></h1>
+    <div class="tagline"><span class="dash"></span> Foundation for your 90-day sprint <span class="dash"></span></div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <span class="progress-pct" id="progress-pct">20%</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-button active" onclick="switchTab('personal')"><span class="tnum">1</span> Personal</button>
+    <button class="tab-button" onclick="switchTab('audit')"><span class="tnum">2</span> Life Audit</button>
+    <button class="tab-button" onclick="switchTab('archetypes')"><span class="tnum">3</span> Archetype</button>
+    <button class="tab-button" onclick="switchTab('coach')"><span class="tnum">4</span> Coach</button>
+    <button class="tab-button" onclick="switchTab('results')"><span class="tnum">5</span> Results</button>
+  </div>
+
+  <!-- PERSONAL -->
+  <div id="personal" class="tab-content active">
+    <div class="section">
+      <div class="eyebrow"><span class="sq"></span> Step 1 · Welcome</div>
+      <h2>Let's build your foundation.</h2>
+      <p class="lead">This is a 20-minute assessment to build the foundation for your 90-day sprint. Be honest — this is for you and your coach. Your answers save automatically as you go.</p>
+
+      <div class="form-group"><label for="name">Your name <span class="req">*</span></label><input type="text" id="name" placeholder="First &amp; last name" required></div>
+      <div class="form-group"><label for="email">Your email <span class="req">*</span></label><input type="email" id="email" placeholder="your.email@example.com" required></div>
+      <div class="form-group"><label for="phone">Phone <span style="color:var(--fg-3);font-weight:500;">(optional)</span></label><input type="tel" id="phone" placeholder="+1 (555) 123-4567"></div>
+      <div class="form-group"><label for="goal">What brings you here right now? <span class="req">*</span></label><textarea id="goal" placeholder="What's the catalyst for this audit?" required></textarea></div>
+
+      <button class="submit-btn" onclick="nextTab()">Start your audit <i data-lucide="arrow-right" class="ic"></i></button>
+    </div>
+  </div>
+
+  <!-- AUDIT -->
+  <div id="audit" class="tab-content">
+    <div class="section">
+      <div class="eyebrow"><span class="sq"></span> Step 2 · Current state</div>
+      <h2>Where are you right now?</h2>
+      <p class="lead">Rate your satisfaction in each life domain — 1 is critical, 10 is thriving. Be honest; this foundation determines your sprint focus.</p>
+
+      <h3><span class="bar"></span> Life domains</h3>
+
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="dumbbell" class="ic"></i> Physical Health &amp; Fitness</span><span class="rl-val" id="health-value">5</span></div>
+        <div class="rating-scale" id="health-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="wallet" class="ic"></i> Financial Health &amp; Security</span><span class="rl-val" id="financial-value">5</span></div>
+        <div class="rating-scale" id="financial-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="target" class="ic"></i> Career &amp; Professional Growth</span><span class="rl-val" id="career-value">5</span></div>
+        <div class="rating-scale" id="career-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="heart" class="ic"></i> Relationships &amp; Connection</span><span class="rl-val" id="relationships-value">5</span></div>
+        <div class="rating-scale" id="relationships-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="brain" class="ic"></i> Mental &amp; Emotional Health</span><span class="rl-val" id="mental-value">5</span></div>
+        <div class="rating-scale" id="mental-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="sprout" class="ic"></i> Personal Growth &amp; Learning</span><span class="rl-val" id="growth-value">5</span></div>
+        <div class="rating-scale" id="growth-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="house" class="ic"></i> Home &amp; Environment</span><span class="rl-val" id="home-value">5</span></div>
+        <div class="rating-scale" id="home-scale"></div>
+      </div>
+      <div class="rating-group">
+        <div class="rating-label"><span class="rl-name"><i data-lucide="palette" class="ic"></i> Creative Expression &amp; Fun</span><span class="rl-val" id="creative-value">5</span></div>
+        <div class="rating-scale" id="creative-scale"></div>
+      </div>
+
+      <h3><span class="bar"></span> Critical reflections</h3>
+      <div class="form-group"><label for="sabotage">What's your biggest sabotage pattern right now?</label><textarea id="sabotage" placeholder="e.g., overwork at the expense of recovery, perfectionism blocking action, people-pleasing…"></textarea></div>
+      <div class="form-group"><label for="leverage">What single area, if improved 10%, would create the most momentum?</label><textarea id="leverage" placeholder="Your leverage point…"></textarea></div>
+      <div class="form-group"><label for="recovery">What recovery system (non-negotiable) needs to be embedded?</label><textarea id="recovery" placeholder="e.g., 3×/week fitness, Sunday planning ritual, cold water immersion…"></textarea></div>
+
+      <h3><span class="bar"></span> 90-day sprint intention</h3>
+      <div class="form-group"><label for="sprint-goal">In 90 days, what does "winning" look like for you?</label><textarea id="sprint-goal" placeholder="Paint the picture of your success…"></textarea></div>
+      <div class="form-group"><label>What are your top 3 focus areas for this sprint?</label>
+        <div class="field-stack">
+          <input type="text" id="focus-1" placeholder="Focus area 1">
+          <input type="text" id="focus-2" placeholder="Focus area 2">
+          <input type="text" id="focus-3" placeholder="Focus area 3">
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="nextTab()">Discover your player archetype <i data-lucide="arrow-right" class="ic"></i></button>
+    </div>
+  </div>
+
+  <!-- ARCHETYPES -->
+  <div id="archetypes" class="tab-content">
+    <div class="section">
+      <div class="eyebrow"><span class="sq"></span> Step 3 · Player archetype</div>
+      <h2>What drives you?</h2>
+      <p class="lead">Every player has a unique way of being motivated. Which archetype resonates most with your drive style?</p>
+
+      <div id="archetype-selection">
+        <div class="archetype-card" onclick="selectArchetype('achiever')">
+          <span class="a-ic"><i data-lucide="trophy" class="ic"></i></span>
+          <div>
+            <h4>The Achiever</h4>
+            <div class="drive"><b>Drive:</b> Mission, mastery, measurable progress</div>
+            <div class="archetype-traits">Motivated by clear goals, metrics, and tangible wins. You want to see progress, set records, and climb toward excellence. Pressure energizes you — you perform best with ambitious targets and accountability.</div>
+          </div>
+        </div>
+        <div class="archetype-card" onclick="selectArchetype('socializer')">
+          <span class="a-ic"><i data-lucide="users" class="ic"></i></span>
+          <div>
+            <h4>The Socializer</h4>
+            <div class="drive"><b>Drive:</b> Connection, community, belonging</div>
+            <div class="archetype-traits">Fueled by relationships, team dynamics, and social proof. You thrive in pods, groups, and shared experiences. Your wins feel bigger when celebrated together. Community is non-negotiable.</div>
+          </div>
+        </div>
+        <div class="archetype-card" onclick="selectArchetype('explorer')">
+          <span class="a-ic"><i data-lucide="compass" class="ic"></i></span>
+          <div>
+            <h4>The Explorer</h4>
+            <div class="drive"><b>Drive:</b> Discovery, variety, novelty</div>
+            <div class="archetype-traits">Energized by new experiences, learning paths, and uncharted territory. You get bored with routine and crave variation. Growth comes through experimentation and freedom to chart your own course.</div>
+          </div>
+        </div>
+        <div class="archetype-card" onclick="selectArchetype('challenger')">
+          <span class="a-ic"><i data-lucide="swords" class="ic"></i></span>
+          <div>
+            <h4>The Challenger</h4>
+            <div class="drive"><b>Drive:</b> Competition, defiance, disruption</div>
+            <div class="archetype-traits">Fueled by competition, proving doubters wrong, and breaking the status quo. You're at your best when there's friction or a worthy opponent. Change and bold moves energize you.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blend-box">
+        <h3><span class="bar"></span> Archetype blend <span style="font-weight:500;color:var(--fg-3);font-size:13px;">(optional)</span></h3>
+        <p>Most people are a blend. Which is your secondary archetype?</p>
+        <select id="secondary-archetype">
+          <option value="">— Select secondary —</option>
+          <option value="achiever">Achiever</option>
+          <option value="socializer">Socializer</option>
+          <option value="explorer">Explorer</option>
+          <option value="challenger">Challenger</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="nextTab()">Coach information <i data-lucide="arrow-right" class="ic"></i></button>
+    </div>
+  </div>
+
+  <!-- COACH -->
+  <div id="coach" class="tab-content">
+    <div class="section">
+      <div class="eyebrow"><span class="sq"></span> Step 4 · Your people</div>
+      <h2>Who's in your corner?</h2>
+      <p class="lead">Who will you share this audit with? This helps us send your results to the right place.</p>
+
+      <div class="coach-section">
+        <h3 style="margin-top:0;"><span class="bar"></span> Coach or accountability partner</h3>
+        <div class="form-group"><label for="coach-name">Coach / partner name</label><input type="text" id="coach-name" placeholder="e.g., Ty Linen"></div>
+        <div class="form-group"><label for="coach-email">Coach / partner email <span class="req">*</span></label><input type="email" id="coach-email" placeholder="coach@example.com" required></div>
+        <div class="form-group" style="margin-bottom:0;"><label class="check-label"><input type="checkbox" id="send-coach" checked> Send this audit to my coach automatically</label></div>
+      </div>
+
+      <div class="coach-section" style="background:var(--bg-sunken);border-color:var(--border);">
+        <h3 style="margin-top:0;"><span class="bar"></span> Accountability pod <span style="font-weight:500;color:var(--fg-3);font-size:13px;">(optional)</span></h3>
+        <p style="color:var(--fg-2);font:var(--t-body-sm);margin-bottom:16px;">Add up to 2 additional pod members to receive your results.</p>
+        <div class="form-group"><label for="pod-1">Pod member 1 email</label><input type="email" id="pod-1" placeholder="member1@example.com"></div>
+        <div class="form-group" style="margin-bottom:0;"><label for="pod-2">Pod member 2 email</label><input type="email" id="pod-2" placeholder="member2@example.com"></div>
+      </div>
+
+      <button class="submit-btn" onclick="nextTab()">Review &amp; generate results <i data-lucide="sparkles" class="ic"></i></button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="tab-content results-container">
+    <div class="section">
+      <div class="eyebrow"><span class="sq"></span> Your blueprint</div>
+      <h2>Your 90-day sprint blueprint.</h2>
+
+      <div class="success-message" id="success-msg"><i data-lucide="circle-check-big" class="ic"></i> Results sent successfully — check your inbox.</div>
+
+      <div class="summary-box">
+        <h3><span class="bar"></span> Life audit snapshot</h3>
+        <div class="summary-grid" id="summary-content"></div>
+      </div>
+
+      <h3><span class="bar"></span> Domain breakdown</h3>
+      <div class="domain-grid" id="domain-results"></div>
+
+      <h3><span class="bar"></span> Archetype-aligned coaching</h3>
+      <div id="archetype-coaching"></div>
+
+      <h3><span class="bar"></span> Sprint action plan</h3>
+      <div id="sprint-actions"></div>
+
+      <h3><span class="bar"></span> Week 1 immediate actions</h3>
+      <div id="week1-actions"></div>
+
+      <h3><span class="bar"></span> Recovery &amp; sustainability</h3>
+      <div id="recovery-plan"></div>
+
+      <h3><span class="bar"></span> Accountability pod structure</h3>
+      <div id="pod-structure"></div>
+
+      <div class="button-group">
+        <button class="btn-email" onclick="prepareEmailSend()"><i data-lucide="send" class="ic"></i> Email results to coach</button>
+        <button class="btn-print" onclick="window.print()"><i data-lucide="printer" class="ic"></i> Print this plan</button>
+        <button class="btn-reset" onclick="resetForm()"><i data-lucide="rotate-ccw" class="ic"></i> Start over</button>
+      </div>
+
+      <div id="email-section" class="hidden" style="margin-top:40px;">
+        <h3><span class="bar"></span> Email preview</h3>
+        <div class="email-summary" id="email-preview"></div>
+        <div class="copy-section">
+          <button class="submit-btn" onclick="copyToClipboard()"><i data-lucide="clipboard-copy" class="ic"></i> Copy email text</button>
+          <button class="submit-btn alt" onclick="sendViaAPI()"><i data-lucide="mail" class="ic"></i> Open in email app</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let selectedArchetype = null;
+  let currentTab = 0;
+  const tabs = ['personal', 'audit', 'archetypes', 'coach', 'results'];
+  const scales = ['health', 'financial', 'career', 'relationships', 'mental', 'growth', 'home', 'creative'];
+  const STORE_KEY = 'chuteAuditState';
+
+  function icons() { if (window.lucide) lucide.createIcons(); }
+
+  // ---------- rating scales ----------
+  function initRatingScale(elementId) {
+    const container = document.getElementById(elementId);
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'rating-option';
+      btn.textContent = i;
+      btn.onclick = () => {
+        document.querySelectorAll('#' + elementId + ' .rating-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById(elementId.replace('-scale', '') + '-value').textContent = i;
+        saveState();
+      };
+      container.appendChild(btn);
+    }
+  }
+  scales.forEach(s => initRatingScale(s + '-scale'));
+
+  function setScore(scale, val) {
+    const opts = document.querySelectorAll('#' + scale + '-scale .rating-option');
+    opts.forEach(b => b.classList.toggle('selected', parseInt(b.textContent) === val));
+    document.getElementById(scale + '-value').textContent = val;
+  }
+
+  // ---------- progress / tabs ----------
+  function updateProgress() {
+    const progress = ((currentTab + 1) / tabs.length) * 100;
+    document.getElementById('progress').style.width = progress + '%';
+    document.getElementById('progress-pct').textContent = Math.round(progress) + '%';
+    document.querySelectorAll('.tab-button').forEach((b, i) => b.classList.toggle('done', i < currentTab));
+  }
+
+  function switchTab(tabName) {
+    currentTab = tabs.indexOf(tabName);
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    document.querySelectorAll('.tab-button')[currentTab].classList.add('active');
+    updateProgress();
+    window.scrollTo(0, 0);
+    icons();
+  }
+
+  function nextTab() {
+    if (currentTab < tabs.length - 1) {
+      if (validateCurrentTab()) {
+        if (currentTab === tabs.length - 2) { generateResults(); switchTab(tabs[tabs.length - 1]); }
+        else { switchTab(tabs[currentTab + 1]); }
+      }
+    }
+  }
+
+  function validateCurrentTab() {
+    if (currentTab === 0) {
+      if (!document.getElementById('name').value || !document.getElementById('email').value) { alert('Please fill in your name and email.'); return false; }
+    }
+    if (currentTab === 3) {
+      if (!document.getElementById('coach-email').value) { alert("Please enter your coach's email."); return false; }
+    }
+    return true;
+  }
+
+  function selectArchetype(type) {
+    selectedArchetype = type;
+    document.querySelectorAll('.archetype-card').forEach(card => card.classList.remove('selected'));
+    const ev = window.event;
+    const tgt = ev && ev.currentTarget && ev.currentTarget.classList ? ev.currentTarget : null;
+    if (tgt) tgt.classList.add('selected');
+    else { const idx = ['achiever','socializer','explorer','challenger'].indexOf(type); if (idx>=0) document.querySelectorAll('.archetype-card')[idx].classList.add('selected'); }
+    saveState();
+  }
+
+  // ---------- autosave ----------
+  const FIELD_IDS = ['name','email','phone','goal','sabotage','leverage','recovery','sprint-goal','focus-1','focus-2','focus-3','secondary-archetype','coach-name','coach-email','pod-1','pod-2'];
+  function saveState() {
+    try {
+      const st = { fields:{}, scores:{}, archetype:selectedArchetype, sendCoach:document.getElementById('send-coach').checked };
+      FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el) st.fields[id] = el.value; });
+      scales.forEach(s => st.scores[s] = parseInt(document.getElementById(s + '-value').textContent));
+      localStorage.setItem(STORE_KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY); if (!raw) return;
+      const st = JSON.parse(raw);
+      if (st.fields) FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el && st.fields[id] != null) el.value = st.fields[id]; });
+      if (st.scores) scales.forEach(s => { if (st.scores[s]) setScore(s, st.scores[s]); });
+      if (st.archetype) selectArchetype(st.archetype);
+      if (typeof st.sendCoach === 'boolean') document.getElementById('send-coach').checked = st.sendCoach;
+    } catch (e) {}
+  }
+  FIELD_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', saveState); });
+  document.getElementById('send-coach').addEventListener('change', saveState);
+
+  // ---------- results ----------
+  function generateResults() {
+    const g = id => document.getElementById(id).value;
+    const gs = id => parseInt(document.getElementById(id + '-value').textContent);
+    const auditData = {
+      name:g('name'), email:g('email'), phone:g('phone'), goal:g('goal'),
+      health:gs('health'), financial:gs('financial'), career:gs('career'), relationships:gs('relationships'),
+      mental:gs('mental'), growth:gs('growth'), home:gs('home'), creative:gs('creative'),
+      sabotage:g('sabotage'), leverage:g('leverage'), recovery:g('recovery'), sprintGoal:g('sprint-goal'),
+      focus1:g('focus-1'), focus2:g('focus-2'), focus3:g('focus-3'),
+      archetype:selectedArchetype, secondary:g('secondary-archetype'),
+      coachName:g('coach-name'), coachEmail:g('coach-email'), pod1:g('pod-1'), pod2:g('pod-2')
+    };
+    generateSummary(auditData);
+    generateDomainResults(auditData);
+    generateArchetypeCoaching(auditData);
+    generateSprintActions(auditData);
+    generateWeek1Actions(auditData);
+    generateRecoveryPlan(auditData);
+    generatePodStructure(auditData);
+    window.auditData = auditData;
+    icons();
+  }
+
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
+
+  function generateSummary(data) {
+    const avg = (data.health+data.financial+data.career+data.relationships+data.mental+data.growth+data.home+data.creative)/8;
+    const arche = cap(data.archetype) + (data.secondary ? ' + ' + cap(data.secondary) : '');
+    document.getElementById('summary-content').innerHTML = `
+      <div class="srow"><span class="sk">Client</span><span class="sv"><b>${esc(data.name)}</b></span></div>
+      <div class="srow"><span class="sk">Life vitality</span><span class="sv"><span class="vitality"><span class="vnum">${avg.toFixed(1)}</span><span class="vmax">/ 10</span></span></span></div>
+      <div class="srow"><span class="sk">Primary focus</span><span class="sv"><b>${esc(data.focus1) || '—'}</b></span></div>
+      <div class="srow"><span class="sk">Player archetype</span><span class="sv"><b>${esc(arche) || '—'}</b></span></div>
+      <div class="srow"><span class="sk">Catalyst</span><span class="sv">${esc(data.goal) || '—'}</span></div>
+      <div class="srow"><span class="sk">90-day win state</span><span class="sv">"${esc(data.sprintGoal) || '—'}"</span></div>`;
+  }
+
+  function generateDomainResults(data) {
+    const domains = [
+      { name:'Physical Health', key:'health', icon:'dumbbell' },
+      { name:'Financial', key:'financial', icon:'wallet' },
+      { name:'Career', key:'career', icon:'target' },
+      { name:'Relationships', key:'relationships', icon:'heart' },
+      { name:'Mental Health', key:'mental', icon:'brain' },
+      { name:'Growth', key:'growth', icon:'sprout' },
+      { name:'Home', key:'home', icon:'house' },
+      { name:'Creative', key:'creative', icon:'palette' }
+    ];
+    document.getElementById('domain-results').innerHTML = domains.map(d => {
+      const score = data[d.key];
+      const status = score >= 7 ? 'Thriving' : score >= 4 ? 'Stable' : 'Critical';
+      const dot = score >= 7 ? 'var(--success)' : score >= 4 ? 'var(--chute-yellow-dim)' : 'var(--danger)';
+      return `<div class="domain-card">
+        <div class="dc-top"><span class="dc-ic"><i data-lucide="${d.icon}" class="ic"></i></span><h4>${d.name}</h4></div>
+        <div class="dc-bar"><div class="dc-fill" style="width:${score*10}%"></div></div>
+        <div class="dc-meta">
+          <span class="dc-status" style="color:${dot}"><span class="dot" style="background:${dot}"></span>${status}</span>
+          <span class="dc-num">${score}<small>/10</small></span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function generateArchetypeCoaching(data) {
+    const coaching = {
+      achiever:{ icon:'trophy', name:'Achiever Strategy', content:`<p><strong>Your power:</strong> You chase metrics, set records, and perform under pressure.</p><p><strong>Sprint focus:</strong> Define 3 measurable outcomes for each phase. Track XP / wins weekly.</p><p><strong>Watch out for:</strong> Burnout from overwork. Build recovery INTO your metrics so "winning" includes sustainability.</p>` },
+      socializer:{ icon:'users', name:'Socializer Strategy', content:`<p><strong>Your power:</strong> You elevate through connection, celebrate together, and build momentum in community.</p><p><strong>Sprint focus:</strong> Build an accountability pod for this sprint. Weekly check-ins = non-negotiable.</p><p><strong>Watch out for:</strong> Losing focus on personal goals to support others. Your wins matter too.</p>` },
+      explorer:{ icon:'compass', name:'Explorer Strategy', content:`<p><strong>Your power:</strong> You discover new paths, adapt fast, and thrive on variety.</p><p><strong>Sprint focus:</strong> Structure flexibility in. 70% committed path, 30% experimentation.</p><p><strong>Watch out for:</strong> Scattered focus from too many interests. Choose 3 areas and stick.</p>` },
+      challenger:{ icon:'swords', name:'Challenger Strategy', content:`<p><strong>Your power:</strong> You disrupt, compete, and prove your worth by breaking limitations.</p><p><strong>Sprint focus:</strong> Reframe your sprint as a bold bet. Make it a challenge worth winning.</p><p><strong>Watch out for:</strong> Burning bridges. Channel your edge constructively.</p>` }
+    };
+    const arch = coaching[data.archetype] || coaching.achiever;
+    document.getElementById('archetype-coaching').innerHTML = `<div class="insight"><h4><i data-lucide="${arch.icon}" class="ic"></i> ${arch.name}</h4>${arch.content}</div>`;
+  }
+
+  function generateSprintActions(data) {
+    const phase = '<p>Weeks 1–3: define micro-goals. Weeks 4–8: build consistency. Weeks 9–12: accelerate &amp; prove.</p>';
+    document.getElementById('sprint-actions').innerHTML = `
+      <div class="action-item"><div class="ai-head"><i data-lucide="flag" class="ic"></i> Focus area 1 — ${esc(data.focus1) || 'TBD'}</div>${phase}</div>
+      <div class="action-item"><div class="ai-head"><i data-lucide="flag" class="ic"></i> Focus area 2 — ${esc(data.focus2) || 'TBD'}</div>${phase}</div>
+      <div class="action-item"><div class="ai-head"><i data-lucide="flag" class="ic"></i> Focus area 3 — ${esc(data.focus3) || 'TBD'}</div>${phase}</div>
+      <div class="action-item danger"><div class="ai-head"><i data-lucide="triangle-alert" class="ic"></i> Sabotage pattern to dismantle</div><p>${esc(data.sabotage) || '—'}</p></div>
+      <div class="action-item success"><div class="ai-head"><i data-lucide="trending-up" class="ic"></i> Leverage point</div><p>${esc(data.leverage) || '—'}</p></div>`;
+  }
+
+  function generateWeek1Actions(data) {
+    document.getElementById('week1-actions').innerHTML = `
+      <div class="action-item"><div class="ai-head"><span class="ck"></span> Define your 3 micro-goals (today)</div><p>For each focus area, write ONE specific, measurable win for week 1.</p></div>
+      <div class="action-item"><div class="ai-head"><span class="ck"></span> Install your recovery system (this weekend)</div><p>${esc(data.recovery) || 'Define your non-negotiable recovery ritual.'}</p></div>
+      <div class="action-item"><div class="ai-head"><span class="ck"></span> Assemble your accountability structure</div><p>Identify your accountability partner(s) or pod. Schedule your first check-in.</p></div>
+      <div class="action-item"><div class="ai-head"><span class="ck"></span> Create a visual scoreboard</div><p>Track wins weekly — XP, badges, checkmarks.</p></div>`;
+  }
+
+  function generateRecoveryPlan(data) {
+    document.getElementById('recovery-plan').innerHTML = `
+      <div class="action-item"><div class="ai-head"><i data-lucide="battery-charging" class="ic"></i> Your non-negotiable recovery system</div><p>${esc(data.recovery) || '—'}</p></div>
+      <div class="action-item"><div class="ai-head"><i data-lucide="shield" class="ic"></i> Why this matters</div><p>Burnout kills sprints. Embed recovery as a system, not optional self-care.</p></div>`;
+  }
+
+  function generatePodStructure(data) {
+    document.getElementById('pod-structure').innerHTML = `
+      <div class="action-item"><div class="ai-head"><i data-lucide="users" class="ic"></i> Accountability pod blueprint</div><p><strong>Size:</strong> 2–4 people &nbsp;·&nbsp; <strong>Cadence:</strong> weekly 20–30 min check-in &nbsp;·&nbsp; <strong>Structure:</strong> wins, blockers, next week's micro-goals.</p></div>
+      <div class="action-item"><div class="ai-head"><i data-lucide="user-check" class="ic"></i> Your pod</div><p><strong>Coach:</strong> ${esc(data.coachName) || 'Your coach'} (${esc(data.coachEmail)})${data.pod1 ? '<br><strong>Member 1:</strong> ' + esc(data.pod1) : ''}${data.pod2 ? '<br><strong>Member 2:</strong> ' + esc(data.pod2) : ''}</p></div>`;
+  }
+
+  // ---------- email ----------
+  function prepareEmailSend() {
+    const data = window.auditData;
+    const avg = (data.health+data.financial+data.career+data.relationships+data.mental+data.growth+data.home+data.creative)/8;
+    const emailText =
+`CHUTE LIFE AUDIT RESULTS
+${new Date().toLocaleDateString()}
+================================================================
+
+CLIENT: ${data.name}
+EMAIL: ${data.email}
+${data.phone ? 'PHONE: ' + data.phone : ''}
+
+CURRENT STATE
+----------------------------------------------------------------
+Life Vitality Score: ${avg.toFixed(1)}/10
+Player Archetype: ${cap(data.archetype)}${data.secondary ? ' + ' + cap(data.secondary) : ''}
+
+LIFE DOMAIN SCORES
+Health: ${data.health}/10
+Financial: ${data.financial}/10
+Career: ${data.career}/10
+Relationships: ${data.relationships}/10
+Mental Health: ${data.mental}/10
+Growth: ${data.growth}/10
+Home: ${data.home}/10
+Creative: ${data.creative}/10
+
+CATALYST
+${data.goal}
+
+90-DAY SPRINT INTENTION
+${data.sprintGoal}
+
+FOCUS AREAS
+1. ${data.focus1}
+2. ${data.focus2}
+3. ${data.focus3}
+
+SABOTAGE PATTERN
+${data.sabotage}
+
+LEVERAGE POINT (10% IMPROVEMENT ZONE)
+${data.leverage}
+
+RECOVERY SYSTEM
+${data.recovery}
+
+NEXT STEPS
+- Week 1: define 3 micro-goals for each focus area
+- Assemble accountability pod
+- Install recovery system (non-negotiable)
+- Create a visual scoreboard for tracking
+
+ACCOUNTABILITY POD
+Coach: ${data.coachName || 'TBD'} (${data.coachEmail})
+${data.pod1 ? 'Member 1: ' + data.pod1 : ''}
+${data.pod2 ? 'Member 2: ' + data.pod2 : ''}
+
+================================================================
+Generated via Chute Life Audit · Ready for your first coaching session`;
+    document.getElementById('email-preview').textContent = emailText;
+    document.getElementById('email-section').classList.remove('hidden');
+    icons();
+    document.getElementById('email-section').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function copyToClipboard() {
+    const text = document.getElementById('email-preview').textContent;
+    const done = () => { const btn = window.event && window.event.target.closest('button'); if (btn) { const o = btn.innerHTML; btn.innerHTML = '<i data-lucide="check" class="ic"></i> Copied!'; icons(); setTimeout(() => { btn.innerHTML = o; icons(); }, 2000); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(()=>{}); else done();
+  }
+
+  function sendViaAPI() {
+    const data = window.auditData;
+    const emailText = document.getElementById('email-preview').textContent;
+    window.open('mailto:' + data.coachEmail + '?subject=Chute%20Life%20Audit%20-%20' + encodeURIComponent(data.name) + '&body=' + encodeURIComponent(emailText));
+    const msg = document.getElementById('success-msg'); msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 5000);
+  }
+
+  function resetForm() {
+    if (confirm("Reset the entire audit? You'll lose all your answers.")) { try { localStorage.removeItem(STORE_KEY); } catch(e){} location.reload(); }
+  }
+
+  // ---------- boot ----------
+  loadState();
+  updateProgress();
+  icons();
+</script>
+<template id="__bundler_thumbnail" data-bg-color="#383838">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#383838"/>
+    <text x="600" y="250" font-family="Arial, sans-serif" font-size="120" font-weight="800" fill="#FFC800" text-anchor="middle" letter-spacing="-3">AUDIT</text>
+    <rect x="350" y="330" width="500" height="22" rx="11" fill="#2b2b2b"/>
+    <rect x="350" y="330" width="300" height="22" rx="11" fill="#FFC800"/>
+    <rect x="350" y="400" width="160" height="120" rx="14" fill="#454545"/>
+    <rect x="520" y="400" width="160" height="120" rx="14" fill="#FFC800"/>
+    <rect x="690" y="400" width="160" height="120" rx="14" fill="#454545"/>
+  </svg>
+</template>
+</body>
+</html>
